@@ -1,12 +1,12 @@
-# Sokeri
+# SokeriExtension
 
 Two Chrome extensions (Manifest V3) that track your glucose readings inside
 the browser.
 
 | Edition | Folder | Account | Sensors |
 | --- | --- | --- | --- |
-| Sokeri for FreeStyle Libre | `sokeri/` (this folder) | LibreView | FreeStyle Libre |
-| Sokeri for Dexcom | `dexcom/` | Dexcom Share | Dexcom G6 / G7 |
+| SokeriExtension for FreeStyle Libre | `sokeri/` (this folder) | LibreView | FreeStyle Libre |
+| SokeriExtension for Dexcom | `dexcom/` | Dexcom Share | Dexcom G6 / G7 |
 
 Both share the same panel: live value, trend arrow, chart, time-in-range
 stats and threshold alerts. See `dexcom/README.md` for the Dexcom edition.

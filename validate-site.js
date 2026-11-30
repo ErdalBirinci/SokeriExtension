@@ -60,7 +60,7 @@ const allowed = [
   /^https:\/\/\*\.libreview\.io\//, // permission description text, not a request
   /^https:\/\/share(ous1|2)?\.dexcom\.com\//, // Dexcom edition permission text
   /^https:\/\/share\.dexcom\.jp\//, // Dexcom edition permission text
-  /^https:\/\/github\.com\/ErdalBirinci\/Sokeri\/?$/, // public repo link
+  /^https:\/\/github\.com\/ErdalBirinci\/Sokeri(?:Extension)?\/?$/, // public repo links
   /^https:\/\/wise\.com\/pay\/me\/erdalb143\/?$/, // donation link
 ];
 for (const url of externals) {

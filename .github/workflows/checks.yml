@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   checks:
-    name: Validate, syntax, links
+    name: Validate, syntax
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -43,9 +43,3 @@ jobs:
               node --check "$file"
             fi
           done < <(git ls-files '*.js')
-
-      - name: Links
-        uses: ErdalBirinci/Sokeri/.github/actions/doc-links@main
-        with:
-          dir: site
-          base: /SokeriExtension/

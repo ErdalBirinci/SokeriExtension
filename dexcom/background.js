@@ -1,5 +1,5 @@
 /**
- * Sokeri for Dexcom — service worker (MV3).
+ * SokeriExtension for Dexcom — service worker (MV3).
  *
  * Responsibilities: sign-in (Dexcom Share), periodic data fetching, the
  * toolbar badge, threshold alerts and messaging with the popup.

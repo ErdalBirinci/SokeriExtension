@@ -11,7 +11,7 @@ the browser, plus the landing page that presents them.
 
 **Repository:** https://github.com/ErdalBirinci/SokeriExtension  
 **Live site (GitHub Pages):** https://erdalbirinci.github.io/SokeriExtension/  
-**Part of the six-tool Sokeri set:** https://erdalbirinci.github.io/Sokeri/
+**Part of the six-tool Sokeri set:** https://erdalbirinci.github.io/SokeriLabs/
 
 Fork it, adapt it, send improvements back — everything is here.
 

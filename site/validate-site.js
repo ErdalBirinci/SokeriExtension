@@ -63,7 +63,7 @@ const allowed = [
   /^https:\/\/github\.com\/ErdalBirinci\/Sokeri(?:Extension)?\/?$/, // public repo links
   /^https:\/\/wise\.com\/pay\/me\/erdalb143\/?$/, // donation link
   /^https:\/\/erdalbirinci\.github\.io\/SokeriExtension\/[^\s]*$/, // this page's own og:url and og:image
-  /^https:\/\/erdalbirinci\.github\.io\/Sokeri(?:\/|\/disclaimer\.html)$/, // the hub and the shared disclaimer
+  /^https:\/\/erdalbirinci\.github\.io\/SokeriLabs(?:\/|\/disclaimer\.html)$/, // the hub and the shared disclaimer
 ];
 for (const url of externals) {
   if (allowed.some((re) => re.test(url))) ok(`allowed: ${url}`);

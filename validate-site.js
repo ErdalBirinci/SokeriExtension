@@ -62,6 +62,8 @@ const allowed = [
   /^https:\/\/share\.dexcom\.jp\//, // Dexcom edition permission text
   /^https:\/\/github\.com\/ErdalBirinci\/Sokeri(?:Extension)?\/?$/, // public repo links
   /^https:\/\/wise\.com\/pay\/me\/erdalb143\/?$/, // donation link
+  /^https:\/\/erdalbirinci\.github\.io\/SokeriExtension\/[^\s]*$/, // this page's own og:url and og:image
+  /^https:\/\/erdalbirinci\.github\.io\/Sokeri(?:\/|\/disclaimer\.html)$/, // the hub and the shared disclaimer
 ];
 for (const url of externals) {
   if (allowed.some((re) => re.test(url))) ok(`allowed: ${url}`);
@@ -105,6 +107,24 @@ for (const [file, text] of [
   const hit = text.split("\n").findIndex((line) => TURKISH.test(line));
   if (hit === -1) ok(`${file}: no Turkish characters`);
   else fail(`${file}: Turkish characters on line ${hit + 1}`);
+}
+
+console.log("[8] status.json for the hub");
+try {
+  const status = JSON.parse(readFileSync(join(root, "status.json"), "utf8"));
+  // The manifests live at the repository root, one directory above the site.
+  const versions = ["libre/manifest.json", "dexcom/manifest.json"].map(
+    (p) => JSON.parse(readFileSync(join(root, "..", p), "utf8")).version
+  );
+  if (!versions.every((v) => v === status.version)) {
+    fail(
+      `status.json version ${status.version} does not match the manifests (${versions.join(", ")})`
+    );
+  } else {
+    ok(`status.json matches the manifests (${status.version})`);
+  }
+} catch (error) {
+  fail(`status.json: ${error.message}`);
 }
 
 console.log("");

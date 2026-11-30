@@ -5,9 +5,9 @@ Upload each edition (`libre/`, `dexcom/`) as its own store item, zipped with
 
 Privacy policy URL (required by the store): use the site's privacy section:
 
-- `https://erdalbirinci.github.io/Sokeri/#privacy`
+- `https://erdalbirinci.github.io/SokeriExtension/#privacy`
 
-## Sokeri (Libre edition)
+## SokeriExtension (Libre edition)
 
 **Short description (132 chars max):**
 Follow your FreeStyle Libre glucose in the browser: live badge value, trend arrow, chart, time-in-range stats and threshold alerts.
@@ -28,12 +28,12 @@ chart with target band, time in range (TIR), average, GMI estimate, variability
 
 Everything is stored only in your browser and sent only to Abbott's servers
 (`*.libreview.io`). No analytics, no ads, no external code. Open source (MIT):
-https://github.com/ErdalBirinci/Sokeri
+https://github.com/ErdalBirinci/SokeriExtension
 
 Not a medical device, not for diagnosis or treatment, adults (18+) only.
 Unofficial community build, not affiliated with Abbott.
 
-## Sokeri for Dexcom (Dexcom edition)
+## SokeriExtension for Dexcom (Dexcom edition)
 
 Same as above, with this sign-in paragraph instead:
 

@@ -1,0 +1,51 @@
+name: Checks
+
+# The extensions are loaded by Chrome and by people: a broken manifest, a syntax
+# error in a popup script or a dead link on the landing page is invisible until
+# someone hits it. None of these steps needs a dependency.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Validate, syntax, links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extension validation
+        run: node tools/validate.js
+
+      - name: Landing page validation
+        run: node site/validate-site.js
+
+      # Every shipped script, checked the way Chrome will parse it: module files
+      # as modules, everything else as a classic script.
+      - name: JavaScript syntax
+        run: |
+          set -e
+          while IFS= read -r file; do
+            if grep -qE '^[[:space:]]*(import|export)[[:space:]]' "$file"; then
+              node --input-type=module --check < "$file"
+            else
+              node --check "$file"
+            fi
+          done < <(git ls-files '*.js')
+
+      - name: Links
+        uses: ErdalBirinci/Sokeri/.github/actions/doc-links@main
+        with:
+          dir: site
+          base: /SokeriExtension/

@@ -4,12 +4,14 @@
 ![platform](https://img.shields.io/badge/Chrome-Manifest%20V3-blue)
 ![languages](https://img.shields.io/badge/UI-English%20%7C%20suomi-lightgrey)
 ![license](https://img.shields.io/badge/license-MIT-green)
+[![Checks](https://github.com/ErdalBirinci/SokeriExtension/actions/workflows/checks.yml/badge.svg)](https://github.com/ErdalBirinci/SokeriExtension/actions/workflows/checks.yml)
 
 Two Chrome extensions (Manifest V3) that track your glucose readings inside
 the browser, plus the landing page that presents them.
 
-**Repository:** https://github.com/ErdalBirinci/Sokeri  
-**Live site (GitHub Pages):** https://erdalbirinci.github.io/Sokeri/
+**Repository:** https://github.com/ErdalBirinci/SokeriExtension  
+**Live site (GitHub Pages):** https://erdalbirinci.github.io/SokeriExtension/  
+**Part of the six-tool Sokeri set:** https://erdalbirinci.github.io/Sokeri/
 
 Fork it, adapt it, send improvements back — everything is here.
 
@@ -57,7 +59,7 @@ no sound, made-up data):
 ## Folders
 
 ```
-sokeri-project/
+SokeriExtension/
 ├── libre/                   Libre edition (load this folder unpacked in Chrome)
 │   ├── manifest.json
 │   ├── background.js        service worker: sign-in, refresh, badge, alerts
@@ -78,6 +80,7 @@ sokeri-project/
 │   ├── index.html
 │   ├── styles.css
 │   ├── main.js
+│   ├── assets/              brand SVGs, icons, packaged ZIPs
 │   └── validate-site.js
 ├── tools/
 │   ├── validate.js          extension checks: node tools/validate.js
@@ -92,6 +95,20 @@ sokeri-project/
 
 Firefox is beta and untested here (no Firefox on the build machine):
 `node tools/build-firefox.js`, then follow `docs/firefox.md`.
+
+---
+
+## Checks
+
+`.github/workflows/checks.yml` runs on every push and pull request, without any
+runtime dependencies:
+
+| Step | Command | What it protects |
+| --- | --- | --- |
+| Extension validation | `node tools/validate.js` | Manifests, DOM ids, tag balance and external hosts for both editions |
+| Landing validation | `node site/validate-site.js` | Local resources, anchors, no external requests, the download ZIPs |
+| Syntax | `node --check` over every shipped `.js` | A typo in a service worker or popup script before it is loaded in Chrome |
+| Links | the shared `doc-links` action | Every link on the landing page, external ones included |
 
 ---
 

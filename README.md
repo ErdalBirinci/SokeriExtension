@@ -1,4 +1,4 @@
-# Sokeri
+# SokeriExtension
 
 ![version](https://img.shields.io/badge/version-1.1.0-green)
 ![platform](https://img.shields.io/badge/Chrome-Manifest%20V3-blue)

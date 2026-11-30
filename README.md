@@ -17,8 +17,8 @@ Fork it, adapt it, send improvements back — everything is here.
 
 | Edition | Folder | Account | Sensors |
 | --- | --- | --- | --- |
-| Sokeri for FreeStyle Libre | `libre/` | LibreView | FreeStyle Libre |
-| Sokeri for Dexcom | `dexcom/` | Dexcom Share | Dexcom G6 / G7 |
+| SokeriExtension for FreeStyle Libre | `libre/` | LibreView | FreeStyle Libre |
+| SokeriExtension for Dexcom | `dexcom/` | Dexcom Share | Dexcom G6 / G7 |
 
 Both share the same panel: live value on the toolbar badge, trend arrow,
 3/6/12/24-hour and 7-day charts, time-in-range stats (incl. GMI and

@@ -8,6 +8,7 @@
  *     look like URLs.
  *  4. The downloadable ZIP exists and is > 0 bytes.
  *  5. Do internal links (#id) target an existing element?
+ *  6. Do the version spans and the README badge match the manifests?
  */
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -125,6 +126,44 @@ try {
   }
 } catch (error) {
   fail(`status.json: ${error.message}`);
+}
+
+console.log("[9] the landing page shows the manifest version");
+try {
+  const manifest = JSON.parse(readFileSync(join(root, "..", "libre/manifest.json"), "utf8")).version;
+  // The downloads and the "current" heading sit between <!--version--> markers.
+  // pages-sync stamps the published copy from the same manifests, so this check
+  // is what keeps the committed page honest after a bump.
+  const spans = [...html.matchAll(/<!--version-->([^<]*)<!--\/version-->/g)].map((m) => m[1]);
+  if (!spans.length) {
+    fail("index.html has no <!--version--> spans, so a bump cannot reach the download buttons");
+  } else if (spans.some((v) => v !== manifest)) {
+    const shown = [...new Set(spans)].join(", ");
+    fail(
+      `index.html shows ${shown} while the manifests say ${manifest}: run node tools/stamp-version.js site`
+    );
+  } else {
+    ok(`${spans.length} version spans match the manifests (${manifest})`);
+  }
+} catch (error) {
+  fail(`version spans: ${error.message}`);
+}
+
+console.log("[10] the README badge shows the manifest version");
+try {
+  const manifest = JSON.parse(readFileSync(join(root, "..", "libre/manifest.json"), "utf8")).version;
+  const badge = /!\[version\]\(https:\/\/img\.shields\.io\/badge\/version-([0-9]+\.[0-9]+\.[0-9]+)-green\)/.exec(
+    readFileSync(join(root, "..", "README.md"), "utf8")
+  );
+  if (!badge) {
+    fail("README.md has no version badge");
+  } else if (badge[1] !== manifest) {
+    fail(`README.md shows ${badge[1]} while the manifests say ${manifest}`);
+  } else {
+    ok(`README badge matches the manifests (${badge[1]})`);
+  }
+} catch (error) {
+  fail(`README badge: ${error.message}`);
 }
 
 console.log("");

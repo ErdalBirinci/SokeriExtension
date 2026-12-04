@@ -24,6 +24,12 @@ jobs:
         with:
           python-version: "3.x"
 
+      # status.json is generated, not committed, and the landing validation
+      # below reads it. A tag build starts from a clean checkout, so it has to
+      # write the file first or the release fails on a missing status.json.
+      - name: Status for the hub
+        run: node tools/status.js
+
       - name: Validate
         run: |
           node tools/validate.js

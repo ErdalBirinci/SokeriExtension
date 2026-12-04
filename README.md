@@ -103,6 +103,13 @@ from `libre/manifest.json` and refuses to run when the two manifests disagree.
 CI runs the same command before validating the landing page, and the Pages
 sync runs it before copying `site/` to `gh-pages`.
 
+The released number also appears on the page: the download buttons and the
+"current" heading carry it between `<!--version-->` markers, and the badge at
+the top of this file shows it. `node tools/stamp-version.js site` rewrites the
+marked spans from `libre/manifest.json`, the Pages sync stamps its copy, and
+Checks fails when the committed page or the badge disagrees with the manifests —
+so a bump cannot publish a page that names one version and links another.
+
 ---
 
 ## Checks

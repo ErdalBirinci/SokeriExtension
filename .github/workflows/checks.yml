@@ -25,6 +25,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Status for the hub
+        run: node tools/status.js
+
       - name: Extension validation
         run: node tools/validate.js
 

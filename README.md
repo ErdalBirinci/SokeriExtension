@@ -86,6 +86,7 @@ SokeriExtension/
 │   ├── validate.js          extension checks: node tools/validate.js
 │   ├── generate-icons.js    icon painter: node tools/generate-icons.js [libre|dexcom]
 │   ├── sync-editions.js     keep dexcom/ in sync with libre/: --write
+│   ├── status.js            write site/status.json from the manifests
 │   ├── build-zips.js        packaged editions for download (site/*.zip)
 │   └── build-firefox.js     beta Firefox packages (see docs/firefox.md)
 ├── docs/                    store-listing.md, launch-post.md, firefox.md, media/
@@ -95,6 +96,12 @@ SokeriExtension/
 
 Firefox is beta and untested here (no Firefox on the build machine):
 `node tools/build-firefox.js`, then follow `docs/firefox.md`.
+
+The Sokeri Labs hub reads `site/status.json` for the version chip on this
+tool's card. It is generated, not committed: `node tools/status.js` writes it
+from `libre/manifest.json` and refuses to run when the two manifests disagree.
+CI runs the same command before validating the landing page, and the Pages
+sync runs it before copying `site/` to `gh-pages`.
 
 ---
 

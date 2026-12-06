@@ -21,6 +21,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A Sokeri social card: your readings, right in the browser." />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriExtension/" />
     <link rel="icon" href="assets/icon48.png" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -29,7 +30,7 @@
 
     <!-- ======================================================= top bar -->
     <header class="topbar" id="top">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" aria-label="Sokeri">
         <img src="assets/icon48.png" alt="" width="30" height="30" />
         <span>Sokeri</span>
       </a>        <nav class="nav" aria-label="Page sections">
@@ -245,7 +246,8 @@
           </article>
         </div>
 
-        <div class="table-wrap">
+        <p class="table-hint">Swipe the table sideways to compare both editions.</p>
+        <div class="table-wrap" role="region" aria-label="Edition comparison" tabindex="0">
           <table class="compare">
             <caption>Edition comparison at a glance</caption>
             <thead>
@@ -673,7 +675,7 @@
             <div>
               <h3>Your own reading's graph</h3>
               <p>
-                Without a connection, <code>…/connections/{yourId}/graph</code>
+                Without a connection, <code>…/<wbr>connections/<wbr>{yourId}/<wbr>graph</code>
                 is tried. If you follow yourself in LibreLinkUp this path is open
                 directly — a one-time setup for real-time data.
               </p>
@@ -697,7 +699,7 @@
             <div>
               <h3>14-day summary</h3>
               <p>
-                <code>/glucoseHistory?numPeriods=5&amp;period=14</code> returns a
+                <code>/glucoseHistory?<wbr>numPeriods=5&amp;<wbr>period=14</code> returns a
                 summary only: average, lowest, highest. If no path works the
                 extension still shows this and writes what failed, and why, into
                 the “No data?” list.
@@ -713,7 +715,7 @@
             <div>
               <h3>Authenticate the account</h3>
               <p>
-                <code>POST …/General/AuthenticatePublisherAccount</code> with
+                <code>POST …/<wbr>General/<wbr>AuthenticatePublisherAccount</code> with
                 your Dexcom email, password and region turns the credentials
                 into an account id. The region matters: the US, outside-US and
                 Japan accounts live on different servers.
@@ -725,7 +727,7 @@
             <div>
               <h3>Open a Share session</h3>
               <p>
-                <code>POST …/General/LoginPublisherAccountById</code> turns the
+                <code>POST …/<wbr>General/<wbr>LoginPublisherAccountById</code> turns the
                 account id into a session id. Share sessions last about 24
                 hours; when one expires the extension asks you to sign in again.
               </p>
@@ -736,7 +738,7 @@
             <div>
               <h3>Read the latest shared values</h3>
               <p>
-                <code>POST …/Publisher/ReadPublisherLatestGlucoseValues</code>
+                <code>POST …/<wbr>Publisher/<wbr>ReadPublisherLatestGlucoseValues</code>
                 with <code>minutes: 1440, maxCount: 288</code> returns up to 24
                 hours of readings in 5-minute steps. The newest value is the
                 live reading; its <code>Trend</code> field

@@ -128,8 +128,8 @@ runtime dependencies:
 
 ## Privacy in one paragraph
 
-The site (`site/`) collects nothing: no cookies, no analytics, no accounts,
-no servers. Each extension stores your readings, settings and session **only
+The site (`site/`) collects nothing: no cookies, no analytics, no accounts and
+no server of its own. Each extension stores your readings, settings and session **only
 in your own browser** (`chrome.storage`) and talks **only** to your CGM
 provider's servers (LibreView or Dexcom Share). Nothing is sent anywhere else.
 You can erase everything at any time with the **Delete all local data**

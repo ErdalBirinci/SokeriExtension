@@ -263,6 +263,61 @@ if (copyBtn) {
   });
 }
 
+/* ============================================== mobile navigation */
+
+const navToggle = document.querySelector(".nav-toggle");
+const mobileNav = document.getElementById("nav-mobile");
+
+if (navToggle && mobileNav) {
+  const setOpen = (open) => {
+    mobileNav.hidden = !open;
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+
+  navToggle.addEventListener("click", () => setOpen(mobileNav.hidden));
+  mobileNav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || mobileNav.hidden) return;
+    setOpen(false);
+    navToggle.focus();
+  });
+  window.matchMedia("(min-width: 62.01rem)").addEventListener("change", (event) => {
+    if (event.matches) setOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (mobileNav.hidden || event.target.closest(".topbar")) return;
+    setOpen(false);
+  });
+}
+
+const navMore = document.querySelector(".nav-more");
+if (navMore) {
+  navMore.addEventListener("click", (event) => {
+    if (event.target.closest("a")) navMore.open = false;
+  });
+}
+
+/* ============================================== copy this page's link */
+
+document.querySelectorAll("[data-copy-page]").forEach((button) => {
+  const original = button.textContent.trim();
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      button.textContent = "Link copied ✓";
+      showToast("Page link copied. Open it in desktop Chrome.");
+    } catch {
+      showToast(`Copy failed; the address is ${window.location.href}`);
+    }
+    setTimeout(() => {
+      button.textContent = original;
+    }, 2400);
+  });
+});
+
 /* ================================================ simulated day */
 
 /**

@@ -34,22 +34,44 @@
       <a class="brand" href="#top" aria-label="Sokeri">
         <img src="assets/icon48.png" alt="" width="30" height="30" />
         <span>Sokeri</span>
-      </a>        <nav class="nav" aria-label="Page sections">
-          <a href="#editions">Editions</a>
-          <a href="#preview">Preview</a>
-          <a href="#features">Features</a>
-          <a href="#how">Data flow</a>
-          <a href="#install">Install</a>
-          <a href="#faq">FAQ</a>
-          <a href="#changelog">Changelog</a>
-          <a href="#privacy">Privacy</a>
-          <a href="https://github.com/ErdalBirinci/SokeriExtension">GitHub</a>
-          <a class="nav-donate" href="https://wise.com/pay/me/erdalb143"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>Donate</a>
-        </nav>
-      <a class="family-link" href="https://erdalbirinci.github.io/SokeriLabs/" aria-label="Sokeri Labs home">Sokeri Labs</a>
-      <a class="btn btn-small" href="#editions">
-        Get the extension
       </a>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#editions">Editions</a>
+        <a href="#preview">Preview</a>
+        <a href="#features">Features</a>
+        <a href="#how">Data flow</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <details class="nav-more">
+          <summary>More</summary>
+          <div class="nav-more-panel">
+            <a href="#changelog">Changelog</a>
+            <a href="#privacy">Privacy</a>
+            <a href="https://github.com/ErdalBirinci/SokeriExtension">GitHub</a>
+            <a class="nav-quiet-donate" href="https://wise.com/pay/me/erdalb143">Donate</a>
+          </div>
+        </details>
+      </nav>
+      <a class="family-link" href="https://erdalbirinci.github.io/SokeriLabs/" aria-label="Sokeri Labs home">Sokeri Labs</a>
+      <a class="btn btn-small" href="#editions">Get the extension</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <nav class="nav-mobile" id="nav-mobile" aria-label="Page sections" hidden>
+        <a href="#editions">Editions <span aria-hidden="true">↓</span></a>
+        <a href="#preview">Preview <span aria-hidden="true">↓</span></a>
+        <a href="#features">Features <span aria-hidden="true">↓</span></a>
+        <a href="#how">Data flow <span aria-hidden="true">↓</span></a>
+        <a href="#install">Install <span aria-hidden="true">↓</span></a>
+        <a href="#faq">FAQ <span aria-hidden="true">↓</span></a>
+        <a href="#changelog">Changelog <span aria-hidden="true">↓</span></a>
+        <a href="#privacy">Privacy <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/ErdalBirinci/SokeriExtension">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://wise.com/pay/me/erdalb143">Donate <span aria-hidden="true">↗</span></a>
+        <a class="nav-mobile-cta" href="#editions">Get the extension <span aria-hidden="true">→</span></a>
+      </nav>
     </header>
 
     <main id="main">
@@ -64,17 +86,24 @@
             Pick the edition that matches your sensor, sign in with the account
             you already use on your phone, and keep the current glucose value,
             trend arrow, last 24 hours of chart and threshold alerts one click
-            away. Your data stays in this browser — nothing is sent to any
-            server.
+            away. Your data stays in this browser. Nothing is sent to us —
+            the only calls go to your sensor provider.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="sokeri-chrome-extension.zip" download>
+            <a class="btn btn-primary btn-download" href="sokeri-chrome-extension.zip" download>
               Libre edition <span class="btn-note">ZIP · <!--version-->1.1.0<!--/version--></span>
             </a>
-            <a class="btn btn-primary" href="sokeri-dexcom-extension.zip" download>
+            <a class="btn btn-primary btn-download" href="sokeri-dexcom-extension.zip" download>
               Dexcom edition <span class="btn-note">ZIP · <!--version-->1.1.0<!--/version--></span>
             </a>
             <a class="btn btn-ghost" href="#editions">Compare editions</a>
+          </div>
+          <div class="phone-note">
+            <strong>Install this on a computer.</strong>
+            <p>Chrome extensions cannot be added on a phone. Open this page in desktop Chrome, then load the ZIP.</p>
+            <button type="button" class="btn btn-ghost" data-copy-page>
+              Copy this page's link
+            </button>
           </div>
           <ul class="hero-points">
             <li>
@@ -206,7 +235,7 @@
                 <code>https://*.libreview.io/*</code>.
               </li>
             </ul>
-            <a class="btn btn-primary" href="sokeri-chrome-extension.zip" download>
+            <a class="btn btn-primary btn-download" href="sokeri-chrome-extension.zip" download>
               Download Libre ZIP <span class="btn-note"><!--version-->1.1.0<!--/version--></span>
             </a>
           </article>
@@ -242,7 +271,7 @@
                 <code>share.dexcom.jp</code>).
               </li>
             </ul>
-            <a class="btn btn-primary" href="sokeri-dexcom-extension.zip" download>
+            <a class="btn btn-primary btn-download" href="sokeri-dexcom-extension.zip" download>
               Download Dexcom ZIP <span class="btn-note"><!--version-->1.1.0<!--/version--></span>
             </a>
           </article>
@@ -804,6 +833,13 @@
             install them through Chrome's “load unpacked” route. It takes about
             a minute per edition.
           </p>
+          <div class="phone-note phone-note--section">
+            <strong>Use a computer for this step.</strong>
+            <p>Chrome on a phone cannot load unpacked extensions. Open this page in desktop Chrome.</p>
+            <button type="button" class="btn btn-ghost" data-copy-page>
+              Copy this page's link
+            </button>
+          </div>
         </div>
 
         <div class="install-grid">
@@ -820,10 +856,10 @@
                   extension keeps working as long as you do not delete the folder.
                 </p>
                 <div class="cta-row">
-                  <a class="btn btn-primary" href="sokeri-chrome-extension.zip" download>
+                  <a class="btn btn-primary btn-download" href="sokeri-chrome-extension.zip" download>
                     Libre ZIP <span class="btn-note">~50 KB</span>
                   </a>
-                  <a class="btn btn-primary" href="sokeri-dexcom-extension.zip" download>
+                  <a class="btn btn-primary btn-download" href="sokeri-dexcom-extension.zip" download>
                     Dexcom ZIP <span class="btn-note">~50 KB</span>
                   </a>
                 </div>
@@ -1230,7 +1266,7 @@
           <a href="#changelog">Changelog</a>
           <a href="#privacy">Privacy</a>
           <a href="https://github.com/ErdalBirinci/SokeriExtension">GitHub</a>
-          <a class="nav-donate" href="https://wise.com/pay/me/erdalb143"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>Donate</a>
+          <a href="https://wise.com/pay/me/erdalb143"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>Donate</a>
           <a href="https://erdalbirinci.github.io/SokeriLabs/disclaimer.html">Disclaimer</a>
           <a href="https://erdalbirinci.github.io/SokeriLabs/">Sokeri Labs</a>
         </nav>
